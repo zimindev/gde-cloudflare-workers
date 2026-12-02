@@ -1,0 +1,15 @@
+// Static site / SPA on Workers (no code, only files from ./public)
+// npx wrangler dev     → http://localhost:8787
+// npx wrangler deploy  → https://my-site.<your-subdomain>.workers.dev
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "my-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    // SPA (React/Vue): unknown paths → index.html. Static site: "404-page"
+    "not_found_handling": "404-page"
+  }
+  // Custom domain (zone must be on Cloudflare):
+  // "routes": [{ "pattern": "example.com", "custom_domain": true }]
+}

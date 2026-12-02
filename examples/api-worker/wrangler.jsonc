@@ -1,0 +1,16 @@
+// Small API: GET /api/hello, POST /api/notes (stored in KV), static files from ./public
+// Create the KV namespace once:  npx wrangler kv namespace create NOTES --update-config
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "my-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "kv_namespaces": [
+    { "binding": "NOTES", "id": "<filled-by-wrangler-kv-namespace-create>" }
+  ],
+  "vars": { "GREETING": "Hello" },
+  // Run every day at 03:00 UTC
+  "triggers": { "crons": ["0 3 * * *"] },
+  "observability": { "enabled": true }
+}
